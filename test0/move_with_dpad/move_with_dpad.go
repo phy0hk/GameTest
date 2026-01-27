@@ -49,7 +49,7 @@ func main() {
 			inputPosition = GetMousePosition()
 		}
 		if GetTouchPointCount() > 0 || IsMouseButtonDown(MouseButtonLeft) {
-			for i := 0; i < BUTTON_MAX; i++ {
+			for i := range BUTTON_MAX {
 
 				if CheckCollisionPointCircle(inputPosition, buttonPositions[i], buttonRadius) {
 					pressedButton = i
@@ -58,10 +58,22 @@ func main() {
 			}
 		}
 
+		if IsKeyDown(KeyUp) {
+			pressedButton = 0
+		}
+		if IsKeyDown(KeyLeft) {
+			pressedButton = 1
+		}
+		if IsKeyDown(KeyRight) {
+			pressedButton = 2
+		}
+		if IsKeyDown(KeyDown) {
+			pressedButton = 3
+		}
+
 		switch pressedButton {
 		case BUTTON_UP:
 			playerPosition.Y -= playerSpeed * GetFrameTime()
-			break
 		case BUTTON_DOWN:
 			playerPosition.Y += playerSpeed * GetFrameTime()
 		case BUTTON_LEFT:
@@ -73,7 +85,7 @@ func main() {
 		BeginDrawing()
 		ClearBackground(RayWhite)
 		DrawCircleV(playerPosition, 50, Maroon)
-		for i := 0; i < BUTTON_MAX; i++ {
+		for i := range BUTTON_MAX {
 			color := Black
 			if i == pressedButton {
 				color = DarkGray
