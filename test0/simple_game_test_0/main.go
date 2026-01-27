@@ -13,6 +13,7 @@ func main() {
 	defer rl.CloseWindow()
 	// rl.IsWindowResized()
 	for !rl.WindowShouldClose() {
+		HandleInputs()
 		rl.BeginDrawing()
 		rl.ClearBackground(rl.RayWhite)
 		Renderer()
